@@ -1,0 +1,130 @@
+.kpis,
+.graficos {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.graficos {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.kpi {
+  display: flex;
+  padding: 0;
+  min-height: 7.2rem;
+}
+
+.kpi-accion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 1.05rem 1.1rem;
+  border-radius: inherit;
+}
+
+.kpi-icono {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  display: grid;
+  place-items: center;
+  background: var(--rcc-azul-fondo);
+  color: #245b91;
+  font-size: 1.15rem;
+}
+
+.kpi-alta .kpi-icono {
+  background: #fde8e7;
+  color: #d74946;
+}
+
+[data-bs-theme="dark"] .kpi-alta .kpi-icono,
+[data-bs-theme="dark"] .kpi-vencido .kpi-icono {
+  background: #4a2424;
+  color: #ffd0ce;
+}
+
+.kpi-vencido .kpi-icono {
+  background: #fde8e7;
+  color: #9f2d2b;
+}
+
+.kpi-cerrado .kpi-icono {
+  background: #e5f6eb;
+  color: #1f6b3a;
+}
+
+[data-bs-theme="dark"] .kpi-cerrado .kpi-icono {
+  background: #1d3b2a;
+  color: #c8f5d8;
+}
+
+.kpi-proximo .kpi-icono {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+
+[data-bs-theme="dark"] .kpi-proximo .kpi-icono {
+  background: #4a3a1c;
+  color: #ffe0a3;
+}
+
+.kpi span,
+.kpi small {
+  display: block;
+  color: var(--rcc-texto-suave);
+}
+
+.kpi strong {
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--bs-emphasis-color);
+}
+
+.grafico {
+  padding: 1rem 1rem 0.6rem;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grafico h2,
+.bloque h2 {
+  font-size: 1rem;
+  margin: 0 0 0.8rem;
+}
+
+.lienzo {
+  position: relative;
+  height: 240px;
+  flex: 1;
+}
+
+.grafico-ancho {
+  grid-column: 1 / -1;
+}
+
+.resumen-textual {
+  padding: 0.2rem 0.2rem 0.8rem;
+}
+
+.resumen-textual ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.bloque {
+  padding: 1rem;
+}

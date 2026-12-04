@@ -1,0 +1,26 @@
+---
+description: Convenciones de trabajo, idioma y entregas del proyecto RCC Control
+alwaysApply: true
+---
+
+# Convenciones
+
+- Interfaz, mensajes de error, comentarios de dominio y textos de prueba van en español.
+- El código debe ser legible: nombres explícitos, funciones cortas y una responsabilidad por módulo.
+- Los datos de ejemplo y de prueba son ficticios. No copiar nombres, correos ni documentos institucionales.
+- No agregar dependencias si el stack actual (Node.js, Express, JSON, `node:test`) resuelve el caso.
+- Si cambia un comportamiento, actualiza en el mismo cambio la spec y la documentación que lo describen.
+- Trabaja por fases. Al terminar una fase, informa archivos tocados, comandos y su salida real, y espera autorización.
+- No hagas commit, push ni publicación sin autorización explícita.
+- No generes respaldos ZIP del proyecto.
+
+```text
+# Incorrecto: otra librería de interfaz no autorizada
+npm install react
+
+# Autorizado en la fase 05: Bootstrap 5.3, Bootstrap Icons y Chart.js
+npm.cmd install bootstrap@5.3 bootstrap-icons chart.js
+
+# Autorizado en la fase 06, solo como dependencia de desarrollo y solo para pruebas de navegador
+npm.cmd install --save-dev @playwright/test
+```

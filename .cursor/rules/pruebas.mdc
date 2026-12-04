@@ -1,0 +1,25 @@
+---
+description: Pruebas con node:test tras cada cambio funcional y de regresión
+alwaysApply: true
+---
+
+# Pruebas
+
+- Las pruebas unitarias y de integración usan `node:test` con `node:assert`. No agregues Jest, Mocha ni Vitest.
+- Playwright (`@playwright/test`) está autorizado solo como dependencia de desarrollo y solo para las pruebas de navegador en `tests/e2e/`. El comando `npm.cmd test` no las ejecuta. No agregues otros navegadores ni otro corredor de extremo a extremo.
+- Después de un cambio funcional, ejecuta la suite y reporta el resultado real (código de salida, pruebas pasadas y fallidas).
+- Después de corregir un defecto, conserva o agrega una prueba de regresión que falle con el defecto y pase con la corrección.
+- Una prueba fallida se corrige en el código de producción o, si la prueba estaba mal planteada, se justifica el ajuste contra la spec.
+- No relajes aserciones, no borres casos ni marques pruebas como pendientes para forzar un verde.
+- No edites `specs/` para que un incumplimiento deje de verse.
+- Los datos de prueba son ficticios y viven en archivos temporales o en fixtures de `tests/`, no en datos personales.
+
+```js
+const test = require("node:test");
+const assert = require("node:assert/strict");
+
+test("rechaza un hallazgo sin título", () => {
+  const errores = validarHallazgo({ titulo: "" });
+  assert.ok(errores.some((e) => e.campo === "titulo"));
+});
+```

@@ -1,0 +1,21 @@
+---
+description: Límites de seguridad, datos ficticios y exposición local
+alwaysApply: true
+---
+
+# Seguridad
+
+- El servidor solo acepta conexiones en `127.0.0.1`. No uses `0.0.0.0` ni la IP de la red.
+- No incluyas secretos, tokens, `.env` ni información institucional en código, fixtures, commits o informes.
+- Hallazgos, responsables, evidencias y correos de ejemplo son ficticios y se reconocen como tales.
+- No desactives antivirus ni firewall, no cambies la política de ejecución de PowerShell y no eludas controles institucionales.
+- Los mensajes de error al cliente no incluyen stack traces, rutas absolutas ni contenido de archivos del sistema.
+- Las rutas de archivos de datos se resuelven dentro del directorio del proyecto. Rechaza segmentos `..` en nombres de archivo recibidos del cliente.
+
+```js
+// Incorrecto
+app.listen(3000, "0.0.0.0");
+
+// Correcto
+app.listen(puerto, "127.0.0.1");
+```

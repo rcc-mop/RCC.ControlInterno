@@ -1,0 +1,30 @@
+---
+description: Reglas del servidor Express, validación y persistencia JSON
+globs: src/**/*.js
+alwaysApply: false
+---
+
+# Backend
+
+- Toda entrada de creación o edición se valida en el servidor antes de tocar un archivo JSON.
+- Respuestas de error en español, con estado HTTP coherente: 400 validación, 404 inexistente, 500 fallo interno sin filtrar rutas ni trazas al cliente.
+- El servidor escucha solo en `127.0.0.1`. El puerto se lee de la configuración, con un valor local por defecto.
+- Los repositorios leen y escriben JSON de `data/`. Si el archivo no existe, el repositorio lo trata como colección vacía, no como éxito silencioso de datos inventados en caliente.
+- Fechas de compromiso y vencimiento se interpretan de forma explícita. Una acción vencida no se marca cerrada sin evidencia de cierre.
+- No registres secretos, cadenas de conexión ni datos personales reales.
+
+```js
+// Incorrecto
+app.post("/api/hallazgos", (req, res) => {
+  guardar(req.body);
+  res.status(201).json(req.body);
+});
+
+// Correcto
+app.post("/api/hallazgos", (req, res) => {
+  const errores = validarHallazgo(req.body);
+  if (errores.length > 0) return res.status(400).json({ errores });
+  const creado = hallazgoService.registrar(req.body);
+  res.status(201).json(creado);
+});
+```

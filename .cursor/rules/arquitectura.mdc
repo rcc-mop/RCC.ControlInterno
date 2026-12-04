@@ -1,0 +1,31 @@
+---
+description: Arquitectura modular de RCC Control y límites entre capas
+alwaysApply: true
+---
+
+# Arquitectura
+
+RCC Control separa presentación, HTTP, reglas de negocio, validación y persistencia.
+
+| Capa | Ubicación | Responsabilidad |
+|---|---|---|
+| Presentación | `public/` | HTML, CSS y JavaScript de navegador. No accede a archivos JSON del servidor. |
+| HTTP | `src/routes`, `src/controllers` | Traduce la petición y la respuesta. No contiene reglas de negocio. |
+| Dominio | `src/services` | Hallazgos, acciones, responsables, compromisos, vencimientos y cierre. |
+| Validación | `src/validators` | Reglas de entrada reutilizables. El controlador las invoca antes de persistir. |
+| Persistencia | `src/repositories` | Lectura y escritura JSON. Única capa que conoce rutas de archivos. |
+| Arranque | `src/server.js` | Crea la app y escucha solo en `127.0.0.1`. |
+
+- Express se declara en `package.json` del proyecto. No se instala de forma global.
+- La persistencia es JSON local. No introducir base de datos, ORM ni servicios externos.
+- Un módulo no importa la capa superior: el repositorio no conoce HTTP; el servicio no conoce `req` ni `res`.
+
+```js
+// Incorrecto: el router escribe el archivo y decide el negocio
+fs.writeFileSync("data/hallazgos.json", JSON.stringify(req.body));
+
+// Correcto: el router delega
+const errores = validarHallazgo(req.body);
+if (errores.length) return res.status(400).json({ errores });
+const hallazgo = await hallazgoService.registrar(req.body);
+```

@@ -1,0 +1,24 @@
+---
+description: Interfaz HTML, CSS y JavaScript nativo, en español y accesible
+globs: public/**/*.{html,css,js}
+alwaysApply: false
+---
+
+# Frontend
+
+- HTML5 semántico, CSS3 y JavaScript en módulos. La fase 05 autoriza Bootstrap 5.3, Bootstrap Icons y Chart.js, servidos desde `public/vendor`. No uses React, Angular, Vue, jQuery, Tailwind ni un compilador de interfaz.
+- Textos de la interfaz en español: etiquetas, botones, vacíos, errores y confirmaciones.
+- Aspecto sobrio y profesional. Debe usarse en escritorio y en un ancho de teléfono sin solapar controles.
+- Accesible por teclado: cada control tiene etiqueta visible asociada, el foco es visible y el estado de error no se comunica solo con color.
+- El navegador no abre `data/*.json`. Consume la API del mismo origen.
+- La validación visual no reemplaza la validación del backend. Muestra los `errores` devueltos por la API.
+
+```html
+<!-- Incorrecto -->
+<input id="titulo" placeholder="titulo">
+
+<!-- Correcto -->
+<label for="titulo">Título del hallazgo</label>
+<input id="titulo" name="titulo" required aria-describedby="titulo-error">
+<p id="titulo-error" role="alert"></p>
+```

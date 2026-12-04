@@ -1,0 +1,78 @@
+.tarjetas-movil {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.barra .menu-movil {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .lateral {
+    display: none;
+  }
+
+  .barra .menu-movil {
+    display: inline-grid;
+  }
+
+  .contenido,
+  .barra,
+  .pie {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .graficos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .kpis,
+  .detalle-grid,
+  .barra-lista,
+  .encabezado-vista,
+  .paginacion {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .barra {
+    align-items: flex-start;
+  }
+
+  .tabla-escritorio {
+    display: none;
+  }
+
+  .tarjetas-movil {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .tarjeta-hallazgo {
+    border: 1px solid var(--rcc-borde);
+    border-radius: 0.9rem;
+    padding: 0.9rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .titulo-corto {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  .tarjetas-movil {
+    display: none !important;
+  }
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="rcc-version" content="0.5.0">
+    <title>RCC Control — Gestión de hallazgos</title>
+    <script src="/assets/js/tema-inicial.js"></script>
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <link rel="icon" href="/assets/img/marca.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <div class="app">
+      <aside class="lateral" aria-label="Navegación principal">
+        <div class="marca">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#245B91"></rect>
+            <path d="M9 16.5 13.2 21 23 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div>
+            <strong>RCC Control</strong>
+            <span>Control interno</span>
+          </div>
+        </div>
+        <nav class="nav-app" aria-label="Secciones">
+          <button type="button" data-vista="panel"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="nav-texto">Panel general</span></button>
+          <button type="button" data-vista="hallazgos"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span class="nav-texto">Gestión de hallazgos</span></button>
+          <button type="button" data-vista="indicadores"><i class="bi bi-bar-chart" aria-hidden="true"></i><span class="nav-texto">Indicadores</span></button>
+          <button type="button" data-vista="acerca"><i class="bi bi-info-circle" aria-hidden="true"></i><span class="nav-texto">Acerca del sistema</span></button>
+        </nav>
+        <p class="version-app">Versión <span data-version>0.5.0</span></p>
+        <button type="button" class="btn btn-secundario btn-sm mt-2" id="contraer-menu">Contraer menú</button>
+      </aside>
+      <div class="columna">
+        <header class="barra">
+          <div>
+            <p class="migas" id="migas">RCC Control / Panel general</p>
+            <h1 id="titulo-seccion">Panel general</h1>
+          </div>
+          <div class="acciones-barra">
+            <button type="button" class="btn btn-icono menu-movil" data-bs-toggle="offcanvas" data-bs-target="#menu-movil" aria-controls="menu-movil" aria-label="Abrir menú">
+              <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-icono" id="tema" aria-pressed="false" aria-label="Activar modo oscuro">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-secundario" data-vista="acerca">Acerca del sistema</button>
+          </div>
+        </header>
+        <main class="contenido" id="contenido" tabindex="-1">
+          <section id="vista-panel" aria-labelledby="titulo-seccion">
+            <div class="kpis" id="kpis" aria-live="polite"></div>
+            <div class="graficos" id="graficos-panel"></div>
+            <section class="panel bloque" aria-labelledby="atencion-titulo">
+              <div class="encabezado-vista">
+                <h2 id="atencion-titulo">Hallazgos que requieren atención</h2>
+                <button type="button" class="btn btn-secundario" id="ver-atencion">Ver todos</button>
+              </div>
+              <div id="atencion"></div>
+            </section>
+            <section class="panel bloque" aria-labelledby="recientes-titulo">
+              <div class="encabezado-vista">
+                <h2 id="recientes-titulo">Hallazgos recientes</h2>
+                <button type="button" class="btn btn-secundario" data-vista="hallazgos">Ver listado completo</button>
+              </div>
+              <div id="recientes"></div>
+            </section>
+          </section>
+          <section id="vista-hallazgos" hidden aria-labelledby="titulo-seccion">
+            <div class="encabezado-vista">
+              <div>
+                <h2 class="visually-hidden">Gestión de hallazgos</h2>
+                <p>Registre, consulte y dé seguimiento a hallazgos ficticios de control interno.</p>
+              </div>
+              <button type="button" class="btn btn-principal" id="nuevo-hallazgo">Nuevo hallazgo</button>
+            </div>
+            <form class="filtros" id="formulario-busqueda" role="search">
+              <div class="filtro">
+                <label for="busqueda">Buscar por código, título o responsable</label>
+                <input class="form-control" id="busqueda" name="q" type="search" maxlength="200" autocomplete="off">
+              </div>
+              <div class="filtro">
+                <label for="filtro-area">Área</label>
+                <select class="form-select" id="filtro-area" name="area"></select>
+              </div>
+              <div class="filtro">
+                <label for="filtro-criticidad">Criticidad</label>
+                <select class="form-select" id="filtro-criticidad" name="criticidad"></select>
+              </div>
+              <div class="filtro">
+                <label for="filtro-estado">Estado</label>
+                <select class="form-select" id="filtro-estado" name="estado"></select>
+              </div>
+              <div class="filtro">
+                <label for="filtro-vencimiento">Condición de plazo</label>
+                <select class="form-select" id="filtro-vencimiento" name="vencimiento"></select>
+              </div>
+              <div class="filtro filtro-acciones">
+                <p id="contador-resultados" class="mb-0" aria-live="polite"></p>
+                <button type="button" class="btn btn-secundario btn-sm" id="limpiar-filtros">Limpiar filtros</button>
+              </div>
+            </form>
+            <div class="panel tabla-panel">
+              <div id="estado-hallazgos"></div>
+              <div class="tabla-contenedor tabla-escritorio">
+                <table class="tabla-hallazgos">
+                  <thead>
+                    <tr>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="codigo">Código</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="titulo">Título</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="area">Área</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="responsable">Responsable</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="criticidad">Criticidad</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="fechaComprometida">Fecha comprometida</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="plazo">Plazo</button></th>
+                      <th aria-sort="none"><button type="button" class="orden" data-orden="estado">Estado</button></th>
+                      <th><span class="visually-hidden">Acciones</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-cuerpo"></tbody>
+                </table>
+              </div>
+              <div class="tarjetas-movil" id="tarjetas-hallazgos"></div>
+              <div class="paginacion">
+                <label>Registros por página
+                  <select id="tamano-pagina" class="form-select form-select-sm d-inline-block w-auto ms-2">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                  </select>
+                </label>
+                <nav aria-label="Paginación de hallazgos" id="paginacion"></nav>
+              </div>
+            </div>
+          </section>
+          <section id="vista-indicadores" hidden aria-labelledby="titulo-seccion">
+            <p>Cantidades calculadas con los hallazgos almacenados.</p>
+            <div class="graficos" id="graficos-indicadores"></div>
+          </section>
+          <section id="vista-acerca" hidden aria-labelledby="titulo-seccion">
+            <article class="panel bloque">
+              <h2>Prototipo académico</h2>
+              <p>RCC Control concentra el seguimiento de hallazgos de control interno, acciones correctivas, responsables y fechas comprometidas. Los antecedentes de esta aplicación son ficticios.</p>
+              <p>Funciona solo en este equipo, en 127.0.0.1, sin inicio de sesión. La versión visible es <strong data-version>0.5.0</strong>.</p>
+              <p>El estado pasa de Pendiente a En ejecución y, con una evidencia, de En ejecución a Cerrado. La fecha de cierre la asigna el servidor.</p>
+            </article>
+          </section>
+        </main>
+        <footer class="pie">
+          <p>RCC Control — Gestión de hallazgos y acciones correctivas.</p>
+          <p>Prototipo académico — Datos ficticios.</p>
+        </footer>
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menu-movil" aria-labelledby="menu-movil-titulo">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title h5" id="menu-movil-titulo">RCC Control</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+      </div>
+      <div class="offcanvas-body nav-app" id="nav-movil"></div>
+    </div>
+
+    <div class="modal fade" id="modal-hallazgo" tabindex="-1" aria-labelledby="titulo-formulario" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="formulario-hallazgo" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-formulario">Nuevo hallazgo</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar formulario"></button>
+          </div>
+          <div class="modal-body">
+            <p id="referencia-codigo" hidden></p>
+            <section class="formulario-seccion">
+              <h3>Identificación del hallazgo</h3>
+              <div class="mb-3">
+                <label for="titulo">Título <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                <input class="form-control" id="titulo" name="titulo" required maxlength="150" aria-describedby="titulo-error titulo-ayuda">
+                <span class="ayuda" id="titulo-ayuda">Entre 3 y 150 caracteres.</span>
+                <span class="error-campo" id="titulo-error" data-error="titulo" role="alert"></span>
+              </div>
+              <div class="mb-3">
+                <label for="descripcion">Descripción <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                <textarea class="form-control" id="descripcion" name="descripcion" required rows="3" maxlength="2000" aria-describedby="descripcion-error"></textarea>
+                <span class="error-campo" id="descripcion-error" data-error="descripcion" role="alert"></span>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="area">Área <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                  <select class="form-select" id="area" name="area" required aria-describedby="area-error"></select>
+                  <span class="error-campo" id="area-error" data-error="area" role="alert"></span>
+                </div>
+                <div class="col-md-6">
+                  <label for="criticidad">Criticidad <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                  <select class="form-select" id="criticidad" name="criticidad" required aria-describedby="criticidad-error"></select>
+                  <span class="error-campo" id="criticidad-error" data-error="criticidad" role="alert"></span>
+                </div>
+              </div>
+            </section>
+            <section class="formulario-seccion">
+              <h3>Responsabilidad y planificación</h3>
+              <div class="mb-3">
+                <label for="responsable">Responsable <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                <input class="form-control" id="responsable" name="responsable" required maxlength="120" aria-describedby="responsable-error responsable-ayuda">
+                <span class="ayuda" id="responsable-ayuda">Use un nombre ficticio.</span>
+                <span class="error-campo" id="responsable-error" data-error="responsable" role="alert"></span>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="fechaDeteccion">Fecha de detección <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                  <input class="form-control" id="fechaDeteccion" name="fechaDeteccion" type="date" required aria-describedby="fechaDeteccion-error">
+                  <span class="error-campo" id="fechaDeteccion-error" data-error="fechaDeteccion" role="alert"></span>
+                </div>
+                <div class="col-md-6">
+                  <label for="fechaComprometida">Fecha comprometida <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+                  <input class="form-control" id="fechaComprometida" name="fechaComprometida" type="date" required aria-describedby="fechaComprometida-error">
+                  <span class="error-campo" id="fechaComprometida-error" data-error="fechaComprometida" role="alert"></span>
+                </div>
+              </div>
+            </section>
+            <section class="formulario-seccion">
+              <h3>Acción correctiva</h3>
+              <label for="accionCorrectiva">Acción correctiva propuesta <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+              <textarea class="form-control" id="accionCorrectiva" name="accionCorrectiva" required rows="3" maxlength="2000" aria-describedby="accionCorrectiva-error"></textarea>
+              <span class="error-campo" id="accionCorrectiva-error" data-error="accionCorrectiva" role="alert"></span>
+            </section>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-principal" id="guardar-hallazgo">Guardar hallazgo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-eliminar" tabindex="-1" aria-labelledby="eliminar-titulo" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="eliminar-titulo">Eliminar hallazgo</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar confirmación"></button>
+          </div>
+          <div class="modal-body">
+            <div class="aviso-modal">
+              <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+              <div>
+                <p id="eliminar-resumen"></p>
+                <p>El hallazgo dejará de mostrarse. El código no volverá a utilizarse.</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secundario" id="cancelar-eliminar" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-peligro" id="confirmar-eliminar">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-ejecucion" tabindex="-1" aria-labelledby="ejecucion-titulo" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="ejecucion-titulo">Iniciar ejecución</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar confirmación"></button>
+          </div>
+          <div class="modal-body">
+            <p id="ejecucion-resumen"></p>
+            <p>El estado pasará de Pendiente a En ejecución. Esta versión no permite volver a Pendiente.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-principal" id="confirmar-ejecucion">Iniciar ejecución</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modal-cierre" tabindex="-1" aria-labelledby="cierre-titulo" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="formulario-cierre" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="cierre-titulo">Cerrar hallazgo</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar confirmación"></button>
+          </div>
+          <div class="modal-body">
+            <p id="cierre-resumen"></p>
+            <label for="evidenciaCierre">Evidencia de cierre <span aria-hidden="true">*</span><span class="visually-hidden">obligatorio</span></label>
+            <textarea class="form-control" id="evidenciaCierre" name="evidenciaCierre" required rows="3" maxlength="2000" aria-describedby="evidenciaCierre-error"></textarea>
+            <span class="error-campo" id="evidenciaCierre-error" data-error="evidenciaCierre" role="alert"></span>
+            <p class="mb-0 mt-3">La fecha de cierre la asigna el servidor. Un hallazgo cerrado no vuelve a editarse ni a eliminarse.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-principal" id="confirmar-cierre">Cerrar hallazgo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end detalle-lienzo" tabindex="-1" id="detalle" aria-labelledby="detalle-titulo">
+      <div class="offcanvas-header">
+        <div>
+          <p class="codigo mb-0" id="detalle-codigo"></p>
+          <h2 class="offcanvas-title h4" id="detalle-titulo"></h2>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar detalle"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="d-flex gap-2 mb-3" id="detalle-etiquetas"></div>
+        <div class="detalle-grid" id="detalle-datos"></div>
+        <section class="seguimiento" id="detalle-seguimiento" aria-label="Seguimiento del compromiso"></section>
+        <div class="d-flex flex-wrap gap-2 mt-4" id="detalle-acciones"></div>
+      </div>
+    </div>
+
+    <div class="toast-contenedor" id="toasts" aria-live="polite" aria-relevant="additions"></div>
+    <div class="visually-hidden" id="alertas" aria-live="assertive"></div>
+    <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/chart.js/chart.umd.min.js"></script>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>
